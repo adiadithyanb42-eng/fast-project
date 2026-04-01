@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔥 Premium Planner</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>✨ Weekly Planner</h1>
+
+<!-- Days -->
+<div class="days">
+  <button onclick="setDay('Monday')">Monday</button>
+  <button onclick="setDay('Tuesday')">Tuesday</button>
+  <button onclick="setDay('Wednesday')">Wednesday</button>
+  <button onclick="setDay('Thursday')">Thursday</button>
+  <button onclick="setDay('Friday')">Friday</button>
+</div>
+
+<!-- Input -->
+<div class="inputBox">
+  <input id="taskInput" placeholder="What do you want to do?">
+  <button onclick="addTask()">Add</button>
+</div>
+
+<h2 id="currentDay"></h2>
+
+<!-- Notes -->
+<div id="notes"></div>
+
+<script>
+let currentDay = "Monday";
+document.getElementById("currentDay").innerText = currentDay;
+
+function setDay(day) {
+  currentDay = day;
+  document.getElementById("currentDay").innerText = day;
+  loadTasks();
+}
+
+async function loadTasks() {
+  const res = await fetch("/api/tasks");
+  const data = await res.json();
+
+  const container = document.getElementById("notes");
+  container.innerHTML = "";
+
+  const grouped = {};
+
+  data.forEach(t => {
+    if (!grouped[t.day]) grouped[t.day] = [];
+    grouped[t.day].push(t);
+  });
+
+  for (let day in grouped) {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    // 🎨 pastel colors
+    const colors = [
+      "#fef9c3",
+      "#fde2e4",
+      "#e0f2fe",
+      "#dcfce7",
+      "#ede9fe"
+    ];
+    card.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+    const title = document.createElement("h3");
+    title.innerText = day;
+    card.appendChild(title);
+
+    grouped[day].forEach(t => {
+      const row = document.createElement("div");
+      row.className = "task";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.checked = t.done;
+      check.onclick = () => toggleTask(t._id);
+
+      const text = document.createElement("span");
+      text.innerText = t.text;
+      if (t.done) text.classList.add("done");
+
+      const del = document.createElement("button");
+      del.innerText = "✕";
+      del.className = "delete";
+      del.onclick = () => deleteTask(t._id);
+
+      row.appendChild(check);
+      row.appendChild(text);
+      row.appendChild(del);
+
+      card.appendChild(row);
+    });
+
+    container.appendChild(card);
+  }
+}
+
+async function addTask() {
+  const text = document.getElementById("taskInput").value;
+  if (!text) return;
+
+  await fetch("/api/tasks", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ day: currentDay, text })
+  });
+
+  document.getElementById("taskInput").value = "";
+  loadTasks();
+}
+
+async function toggleTask(id) {
+  await fetch("/api/tasks/" + id, { method: "PUT" });
+  loadTasks();
+}
+
+async function deleteTask(id) {
+  await fetch("/api/tasks/" + id, { method: "DELETE" });
+  loadTasks();
+}
+
+loadTasks();
+</script>
+
+</body>
+</html>

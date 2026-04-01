@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #ffffff; /* clean light grey */
+  color: #1f2937;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-top: 25px;
+  font-weight: 600;
+}
+
+/* Days */
+.days {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.days button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #e5e7eb;
+  color: #374151;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.days button:hover {
+  background: #d1d5db;
+}
+
+/* Input section */
+.inputBox {
+  display: flex;
+  justify-content: center;
+  margin: 25px;
+  gap: 10px;
+}
+
+input {
+  padding: 12px 15px;
+  width: 260px;
+  border-radius: 25px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  background: white;
+}
+
+.inputBox button {
+  padding: 12px 16px;
+  border-radius: 25px;
+  border: none;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.inputBox button:hover {
+  background: #4f46e5;
+}
+
+/* Current Day */
+h2 {
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Notes grid */
+#notes {
+  max-width: 1100px;
+  margin: 30px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+/* Sticky card */
+.card {
+  padding: 18px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: 0.2s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* subtle top highlight */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+}
+
+/* Day title */
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Task */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* Checkbox */
+.task input {
+  transform: scale(1.2);
+}
+
+/* Task text */
+.task span {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* Done */
+.done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* Delete button */
+.delete {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete:hover {
+  transform: scale(1.2);
+}
